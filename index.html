@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Logi Foods — Informe de Gestión · 20 Julio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:      #0f2044;
+      --navy-mid:  #162d5e;
+      --blue:      #1a3a7a;
+      --blue-mid:  #1d4494;
+      --steel:     #2454b8;
+      --pale:      #edf2fb;
+      --xpale:     #f5f8ff;
+      --white:     #ffffff;
+      --bg:        #eef2f9;
+      --ink:       #0a1428;
+      --body:      #2a3550;
+      --muted:     #7a8baa;
+      --border:    #d5dff0;
+      --gold:      #c8922a;
+      --gold-lt:   #e8b84b;
+      --gold-pale: #fdf6e3;
+      --green:     #0d6b3c;
+      --green-pale:#eaf5f0;
+      --red:       #9b1c1c;
+      --red-pale:  #fdf1f1;
+      --amber:     #7a4d00;
+      --amber-pale:#fef8ec;
+      --teal:      #0e6674;
+      --teal-pale: #e6f4f6;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--body);
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    /* ════ MASTHEAD ════ */
+    .masthead{
+      background:var(--navy);
+      position:relative;overflow:hidden;
+    }
+    .masthead::before{
+      content:'';position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 55% 100% at 95% 50%, rgba(14,102,116,0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 70% at 5% 100%, rgba(15,32,68,0.8) 0%, transparent 60%);
+    }
+    .masthead::after{
+      content:'';position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size:52px 52px;
+    }
+    .masthead-inner{
+      position:relative;z-index:1;
+      max-width:1120px;margin:0 auto;
+      padding:58px 48px 50px;
+      display:flex;justify-content:space-between;align-items:flex-end;gap:32px;
+    }
+    .brand-eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      font-size:0.63rem;font-weight:600;letter-spacing:2.8px;
+      text-transform:uppercase;color:rgba(255,255,255,0.42);
+      margin-bottom:14px;
+    }
+    .brand-eyebrow-line{width:22px;height:1.5px;background:var(--gold);}
+    .brand-name{
+      font-family:'Playfair Display',serif;
+      font-size:2.8rem;font-weight:900;
+      color:#ffffff;line-height:1;letter-spacing:-1px;
+    }
+    .brand-sub{
+      margin-top:13px;font-size:0.85rem;font-weight:300;
+      color:rgba(255,255,255,0.42);letter-spacing:0.2px;max-width:440px;
+    }
+    .masthead-right{text-align:right;flex-shrink:0;}
+    .status-pill{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(200,146,42,0.15);border:1px solid rgba(200,146,42,0.3);
+      color:var(--gold-lt);font-size:0.62rem;font-weight:700;letter-spacing:2px;
+      text-transform:uppercase;padding:5px 13px;border-radius:20px;margin-bottom:12px;
+    }
+    .status-dot-gold{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+    .masthead-date{
+      font-family:'Playfair Display',serif;
+      font-size:1.5rem;font-weight:700;color:#fff;line-height:1.2;
+    }
+    .masthead-sedes{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;}
+    .sede-chip{
+      font-size:0.66rem;font-weight:500;letter-spacing:0.4px;
+      color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.07);
+      padding:3px 11px;border-radius:3px;
+    }
+    .masthead-bar{
+      height:3px;
+      background:linear-gradient(90deg, var(--teal) 0%, var(--steel) 45%, transparent 100%);
+    }
+
+    /* ════ WRAP ════ */
+    .wrap{max-width:1120px;margin:0 auto;padding:44px 48px 72px;}
+
+    /* ════ KPI ════ */
+    .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:48px;}
+    .kpi{
+      background:var(--white);border:1px solid var(--border);border-radius:11px;
+      padding:22px 18px 18px;position:relative;overflow:hidden;
+      transition:transform .15s,box-shadow .15s;
+    }
+    .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(15,32,68,0.12);}
+    .kpi::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--gold),var(--gold-lt));
+    }
+    .kpi.kpi-teal::before{background:linear-gradient(90deg,var(--teal),#2aa8bb);}
+    .kpi.kpi-red::before{background:linear-gradient(90deg,var(--red),#e05252);}
+    .kpi-n{
+      font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:700;
+      color:var(--navy);line-height:1;margin-bottom:6px;
+    }
+    .kpi-n.teal{color:var(--teal);}
+    .kpi-n.red{color:var(--red);}
+    .kpi-l{font-size:0.67rem;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:var(--muted);}
+    .kpi-s{font-size:0.63rem;color:var(--gold);font-weight:500;margin-top:2px;}
+    .kpi-s.teal{color:var(--teal);}
+    .kpi-s.red{color:var(--red);}
+
+    /* ════ SECTION ════ */
+    .sec{display:flex;align-items:center;gap:13px;margin-top:42px;margin-bottom:16px;}
+    .sec-num{
+      font-family:'Playfair Display',serif;font-size:0.7rem;font-weight:700;
+      color:var(--gold);background:var(--gold-pale);border:1px solid rgba(200,146,42,0.22);
+      padding:3px 11px;border-radius:4px;letter-spacing:0.3px;white-space:nowrap;
+    }
+    .sec-num.teal{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,102,116,0.22);}
+    .sec h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);letter-spacing:-0.2px;}
+    .sec-line{flex:1;height:1px;background:var(--border);}
+
+    /* ════ TABLE CARD ════ */
+    .tc{
+      background:var(--white);border:1px solid var(--border);
+      border-radius:11px;overflow:hidden;
+      box-shadow:0 1px 5px rgba(15,32,68,0.05);margin-bottom:8px;
+    }
+    table{width:100%;border-collapse:collapse;}
+    thead tr{background:var(--xpale);}
+    thead th{
+      padding:11px 20px;font-size:0.63rem;font-weight:700;
+      text-transform:uppercase;letter-spacing:1.1px;
+      color:var(--navy-mid);text-align:left;border-bottom:1px solid var(--border);
+    }
+    tbody tr{border-bottom:1px solid #edf1f9;transition:background .1s;}
+    tbody tr:last-child{border-bottom:none;}
+    tbody tr:hover{background:#f6f9ff;}
+    td{padding:11px 20px;font-size:0.85rem;color:var(--body);}
+    td.p{font-weight:600;color:var(--ink);}
+
+    .nb{font-weight:700;color:var(--navy);font-size:0.92rem;}
+    .ng{font-weight:700;color:var(--green);font-size:0.92rem;}
+    .nr{font-weight:700;color:var(--red);font-size:0.92rem;}
+    .na{font-weight:700;color:var(--amber);font-size:0.92rem;}
+    .nt{font-weight:700;color:var(--teal);font-size:0.92rem;}
+
+    .st{display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;font-weight:500;}
+    .st-d{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+    .st-ok{color:var(--green);} .st-ok .st-d{background:var(--green);}
+    .st-w{color:var(--red);font-weight:600;} .st-w .st-d{background:var(--red);}
+    .st-a{color:var(--amber);font-weight:600;} .st-a .st-d{background:var(--amber);}
+    .st-t{color:var(--teal);font-weight:600;} .st-t .st-d{background:var(--teal);}
+
+    .notice{
+      display:flex;align-items:flex-start;gap:10px;
+      padding:13px 20px;font-size:0.8rem;line-height:1.6;
+      border-top:1px solid var(--border);
+    }
+    .notice-icon{font-size:0.95rem;flex-shrink:0;margin-top:1px;}
+    .n-warn{background:var(--red-pale);color:var(--red);border-color:#f5c6c6;}
+    .n-info{background:var(--amber-pale);color:var(--amber);border-color:#f0d896;}
+    .n-ok{background:var(--green-pale);color:var(--green);border-color:#a8d5c0;}
+    .n-teal{background:var(--teal-pale);color:var(--teal);border-color:#a0d4dc;}
+
+    /* frac helper */
+    .frac{font-size:0.75rem;font-weight:700;color:var(--amber);vertical-align:middle;}
+
+    /* ════ GALERÍA ════ */
+    .gallery-wrap{margin-top:64px;}
+    .gallery-header{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:36px;}
+    .gallery-eyebrow{
+      display:flex;align-items:center;gap:8px;font-size:0.62rem;font-weight:700;
+      letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;
+    }
+    .gallery-eyebrow-bar{width:20px;height:2px;background:var(--teal);}
+    .gallery-heading{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;color:var(--navy);letter-spacing:-0.5px;line-height:1.1;}
+    .gallery-desc{margin-top:8px;font-size:0.83rem;color:var(--muted);max-width:500px;line-height:1.65;}
+    .gallery-badge{
+      flex-shrink:0;background:var(--navy);padding:18px 26px;border-radius:10px;
+      text-align:center;box-shadow:0 6px 20px rgba(15,32,68,0.2);
+    }
+    .gallery-badge-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:#fff;line-height:1;}
+    .gallery-badge-l{display:block;font-size:0.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:4px;}
+
+    .gallery-featured{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+    .vf{
+      position:relative;border-radius:12px;overflow:hidden;cursor:pointer;
+      box-shadow:0 4px 20px rgba(15,32,68,0.18);transition:transform .2s,box-shadow .2s;
+    }
+    .vf:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(15,32,68,0.28);}
+    .vf .tw{position:relative;padding-top:56%;overflow:hidden;background:var(--navy);}
+    .vf .ti{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.82;transition:opacity .25s,transform .3s;}
+    .vf:hover .ti{opacity:1;transform:scale(1.04);}
+    .vf .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,20,52,0.75) 100%);}
+    .vf .zoom-icon{
+      position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+      background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.4);
+      backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+      font-size:14px;color:#fff;opacity:0;transition:opacity .2s;
+    }
+    .vf:hover .zoom-icon{opacity:1;}
+    .vi{position:absolute;bottom:0;left:0;right:0;padding:18px 22px;}
+    .vi-num{font-size:0.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:3px;}
+
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .vg{
+      border-radius:10px;overflow:hidden;background:var(--white);border:1px solid var(--border);
+      cursor:pointer;box-shadow:0 2px 10px rgba(15,32,68,0.08);transition:transform .18s,box-shadow .18s;
+    }
+    .vg:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,32,68,0.18);}
+    .vg .tw{position:relative;padding-top:62%;overflow:hidden;background:var(--pale);}
+    .vg .ti{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity .2s,transform .25s;}
+    .vg:hover .ti{opacity:1;transform:scale(1.05);}
+    .vg .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,20,52,0.55) 100%);}
+    .vg-zoom{position:absolute;bottom:8px;right:8px;font-size:13px;color:rgba(255,255,255,0.8);opacity:0;transition:opacity .18s;}
+    .vg:hover .vg-zoom{opacity:1;}
+    .vg-body{padding:12px 14px 14px;}
+    .vg-num{font-size:0.56rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+
+    /* ════ MODAL ════ */
+    .modal{position:fixed;inset:0;background:rgba(8,15,35,0.92);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:1000;padding:24px;}
+    .modal.on{display:flex;}
+    .modal-box{background:#0e1e3d;border:1px solid rgba(255,255,255,0.1);border-radius:16px;width:100%;max-width:860px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+    .modal-top{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .modal-lbl{font-size:0.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:3px;}
+    .modal-ttl{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;}
+    .modal-close{background:rgba(255,255,255,0.08);border:none;border-radius:6px;color:rgba(255,255,255,0.6);font-size:1rem;width:34px;height:34px;cursor:pointer;transition:background .15s;flex-shrink:0;}
+    .modal-close:hover{background:rgba(255,255,255,0.16);color:#fff;}
+    .modal-media-wrap{position:relative;background:#070f22;display:flex;align-items:center;justify-content:center;min-height:200px;}
+    .modal-media-wrap img{max-width:100%;max-height:68vh;object-fit:contain;display:block;}
+    .modal-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid rgba(255,255,255,0.08);}
+    .mnav-btn{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);font-size:0.8rem;font-weight:600;padding:8px 20px;border-radius:6px;cursor:pointer;transition:all .15s;}
+    .mnav-btn:hover:not(:disabled){background:rgba(255,255,255,0.14);color:#fff;}
+    .mnav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+    .modal-counter{font-size:0.72rem;color:rgba(255,255,255,0.45);font-weight:600;}
+
+    /* ════ FOOTER ════ */
+    .footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.07);}
+    .footer-in{max-width:1120px;margin:0 auto;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
+    .footer-meta{font-size:0.72rem;color:rgba(255,255,255,0.3);letter-spacing:0.3px;}
+
+    /* ════ RESPONSIVE ════ */
+    @media(max-width:860px){
+      .masthead-inner{flex-direction:column;align-items:flex-start;padding:36px 24px 30px;}
+      .masthead-right{text-align:left;}
+      .masthead-sedes{justify-content:flex-start;}
+      .wrap{padding:24px 20px 48px;}
+      .kpi-row{grid-template-columns:repeat(2,1fr);}
+      .gallery-featured{grid-template-columns:1fr;}
+      .gallery-grid{grid-template-columns:repeat(2,1fr);}
+      .footer-in{flex-direction:column;align-items:flex-start;padding:16px 24px;}
+    }
+    @media(max-width:480px){
+      .kpi-row{grid-template-columns:repeat(2,1fr);}
+      .gallery-grid{grid-template-columns:1fr 1fr;}
+      .brand-name{font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="brand-eyebrow">
+        <span class="brand-eyebrow-line"></span>
+        Informe de Gestión · Degustación PriceSmart
+      </div>
+      <div class="brand-name">Logi Foods</div>
+      <div class="brand-sub">Kardex de productos, implementos y registro fotográfico de actividad en puntos de venta</div>
+    </div>
+    <div class="masthead-right">
+      <div class="status-pill"><span class="status-dot-gold"></span>Inventario Final</div>
+      <div class="masthead-date">20 Julio 2026</div>
+      <div class="masthead-sedes">
+        <span class="sede-chip">PriceSmart Sur · Cañas Gordas</span>
+        <span class="sede-chip">Cali</span>
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar"></div>
+</header>
+
+<div class="wrap">
+
+  <!-- KPIs — Productos para venta -->
+  <div class="kpi-row">
+    <div class="kpi kpi-teal">
+      <div class="kpi-n teal">60</div>
+      <div class="kpi-l">Carnitas — Venta</div>
+      <div class="kpi-s teal">Sistema = Físico · Coincide</div>
+    </div>
+    <div class="kpi kpi-teal">
+      <div class="kpi-n teal">62</div>
+      <div class="kpi-l">Palomitas — Venta</div>
+      <div class="kpi-s teal">Sistema 65 · Faltan 3 und.</div>
+    </div>
+    <div class="kpi kpi-red">
+      <div class="kpi-n red">0</div>
+      <div class="kpi-l">Fajitas — Venta (Físico)</div>
+      <div class="kpi-s red">Sistema reporta 60 dúos</div>
+    </div>
+    <div class="kpi kpi-red">
+      <div class="kpi-n red">60</div>
+      <div class="kpi-l">Fajitas No Coinciden</div>
+      <div class="kpi-s red">Trocada por carnitas · Reportado a Bogotá</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 01 — Degustación Seco ═══════════ -->
+  <div class="sec">
+    <span class="sec-num">01</span><h2>Degustación — Productos Secos</h2><div class="sec-line"></div>
+  </div>
+  <div class="tc">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad Final</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="p">Frijoles refritos</td>
+          <td class="ng">36 und.</td>
+          <td><span class="st st-ok"><span class="st-d"></span>Con stock</span></td>
+        </tr>
+        <tr>
+          <td class="p">Tostadas azules</td>
+          <td class="ng">16 dúos + 1 und.</td>
+          <td><span class="st st-ok"><span class="st-d"></span>Con stock</span></td>
+        </tr>
+        <tr>
+          <td class="p">Chipotles</td>
+          <td class="ng">11 und.</td>
+          <td><span class="st st-ok"><span class="st-d"></span>Con stock</span></td>
+        </tr>
+        <tr>
+          <td class="p">Nachos</td>
+          <td class="ng">18 und.</td>
+          <td><span class="st st-ok"><span class="st-d"></span>Con stock</span></td>
+        </tr>
+        <tr>
+          <td class="p">Tortillas de harina (grande)</td>
+          <td class="nr">0 paq.</td>
+          <td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="notice n-info"><span class="notice-icon">&#x26A0;</span><span><strong>Nota:</strong> Tortillas de harina grande reportan sin stock al cierre. Reponer para la próxima jornada.</span></div>
+  </div>
+
+  <!-- ═══════════ 02 — Degustación Refrigerados ═══════════ -->
+  <div class="sec">
+    <span class="sec-num">02</span><h2>Degustación — Productos Refrigerados</h2><div class="sec-line"></div>
+  </div>
+  <div class="tc">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad Final</th>
+          <th>Estado</th>
+          <th>Observación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="p">Fajitas</td>
+          <td class="nr">0 und.</td>
+          <td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="p">Palomitas</td>
+          <td class="nr">0 und.</td>
+          <td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="p">Carnitas</td>
+          <td class="na">7 und.</td>
+          <td><span class="st st-a"><span class="st-d"></span>Retenido</span></td>
+          <td style="font-size:0.8rem;color:var(--amber);">Sobrante llegado sin sticker de degustación; no se podía tocar hasta finalizar el Roadshow, por si llegaba a faltar en el sistema de PriceSmart</td>
+        </tr>
+        <tr>
+          <td class="p">Pulpa de guacamole</td>
+          <td class="nr">0 und.</td>
+          <td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="p">Quesos</td>
+          <td class="nr">0 und.</td>
+          <td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="p">Tortillas pequeñas</td>
+          <td class="ng">1 paquete</td>
+          <td><span class="st st-ok"><span class="st-d"></span>Con stock</span></td>
+          <td style="font-size:0.8rem;color:var(--muted);">Quedó en Caba junto con los productos de venta</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="notice n-warn"><span class="notice-icon">&#x26A0;</span><span><strong>Alerta:</strong> Sin stock al cierre: fajitas, palomitas, pulpa de guacamole y quesos. Adicionalmente, 7 unidades de carnitas llegaron sin sticker de degustación y quedaron retenidas hasta finalizar el Roadshow, como precaución ante un posible descuadre en el sistema de PriceSmart.</span></div>
+  </div>
+
+  <!-- ═══════════ 03 — Inventario de Implementos ═══════════ -->
+  <div class="sec">
+    <span class="sec-num teal">03</span><h2>Inventario de Implementos de Trabajo</h2><div class="sec-line"></div>
+  </div>
+  <div class="tc">
+    <table>
+      <thead>
+        <tr>
+          <th>Implemento</th>
+          <th>Cantidad</th>
+          <th>Estado</th>
+          <th>Observación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="p">Portas para guardar todo</td>            <td class="nb">2</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Superficie para calor</td>               <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td style="font-size:0.8rem;color:var(--muted);">Llegó después de la apertura</td></tr>
+        <tr><td class="p">Bandejas negras</td>                     <td class="nb">2</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Sartén</td>                               <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Air fryer</td>                            <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Mister músculo</td>                      <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td style="font-size:0.8rem;color:var(--muted);">Poco uso · se recomienda pañitos sin olor</td></tr>
+        <tr><td class="p">Porta con tapa roja (pequeño)</td>        <td class="nb">2</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Cucharas pequeñas</td>                    <td class="nr">0 paq.</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td>—</td></tr>
+        <tr><td class="p">Delantales</td>                          <td class="nr">0</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td style="font-size:0.8rem;color:var(--muted);">Promotoras entregarán limpios</td></tr>
+        <tr><td class="p">Rollo de toallas</td>                     <td class="na"><span class="frac">½ rollo</span></td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Gorras</td>                               <td class="nr">0</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td>—</td></tr>
+        <tr><td class="p">Cofias (de malla)</td>                   <td class="nb">1 paquete</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Capacillos</td>                          <td class="na"><span class="frac">Mínimo residual</span></td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Toallas húmedas</td>                     <td class="nr">0 paquetes</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td>—</td></tr>
+        <tr><td class="p">Servilletas</td>                         <td class="na"><span class="frac">½ paquete</span></td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Guantes de comer pollo</td>               <td class="nb">1 paquete</td><td><span class="st st-a"><span class="st-d"></span>No usar</span></td><td style="font-size:0.8rem;color:var(--amber);">Enviar en vinilo azul o negro. Se compraron guantes de vinilo sin recibo, por lo que no se enviaron (no se validan sin soporte)</td></tr>
+        <tr><td class="p">Bolsas de basura</td>                     <td class="nr">0 paquete</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td>—</td></tr>
+        <tr><td class="p">Basurero</td>                            <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Bowl grande (con tapa)</td>               <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Bowl pequeño</td>                        <td class="nb">1</td><td><span class="st st-a"><span class="st-d"></span>Incompleto</span></td><td style="font-size:0.8rem;color:var(--amber);">Sin tapa</td></tr>
+        <tr><td class="p">Rollo vinipel para comida (pequeño)</td> <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Exprimidor de limón</td>                 <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Teteras medianas</td>                    <td class="nb">4</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Tetera pequeña</td>                      <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Espátula enorme</td>                     <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Bolsas para dúos</td>                    <td class="na"><span class="frac">½ paquete</span></td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Pinza</td>                               <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Tapabocas</td>                           <td class="nb">10 und.</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Espátula pequeña de palo</td>            <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Formatos de trazabilidad (demo grande)</td><td class="nb">2</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Avisos (Cuidado · Alergias · Ya regresamos)</td><td class="nb">3</td><td><span class="st st-a"><span class="st-d"></span>Con daño</span></td><td style="font-size:0.8rem;color:var(--amber);">Aviso "Ya regresamos en 15 min" está en mal estado</td></tr>
+        <tr><td class="p">Extensión</td>                           <td class="nr">0</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td style="font-size:0.8rem;color:var(--muted);">No llegó</td></tr>
+        <tr><td class="p">Rollo vinipel grande</td>                <td class="nr">0</td><td><span class="st st-w"><span class="st-d"></span>Sin stock</span></td><td>—</td></tr>
+        <tr><td class="p">Publicidad (pendón)</td>                 <td class="nb">1</td><td><span class="st st-a"><span class="st-d"></span>Con daño</span></td><td style="font-size:0.8rem;color:var(--amber);">Empaletado: 4 partes + 2 patas + tubo blanco. Llegó recortado, no se pueden meter los tubos</td></tr>
+        <tr><td class="p">Palillos</td>                            <td class="na"><span class="frac">½ paquete</span></td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+        <tr><td class="p">Nevecón</td>                             <td class="nb">1</td><td><span class="st st-ok"><span class="st-d"></span>OK</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="notice n-warn"><span class="notice-icon">&#x26A0;</span><span><strong>Sin stock al cierre:</strong> cucharas pequeñas, delantales, gorras, toallas húmedas, bolsas de basura, extensión y rollo vinipel grande. Reponer para la próxima jornada. Adicional: guantes de comer pollo no aptos (enviar en vinilo azul o negro), pendón publicitario llegó recortado, un aviso ("Ya regresamos") en mal estado y bowl pequeño sin tapa.</span></div>
+  </div>
+
+  <!-- ═══════════ 04 — Productos para la Venta ═══════════ -->
+  <div class="sec">
+    <span class="sec-num teal">04</span><h2>Inventario Final — Productos para la Venta</h2><div class="sec-line"></div>
+  </div>
+  <div class="tc">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Sistema</th>
+          <th>Físico</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="p">Fajitas</td>
+          <td class="nb">60 dúos</td>
+          <td class="nr">0 und.</td>
+          <td><span class="st st-w"><span class="st-d"></span>Discrepancia</span></td>
+        </tr>
+        <tr>
+          <td class="p">Carnitas</td>
+          <td class="nb">60 und.</td>
+          <td class="nt">60 und.</td>
+          <td><span class="st st-ok"><span class="st-d"></span>Coincide</span></td>
+        </tr>
+        <tr>
+          <td class="p">Palomitas</td>
+          <td class="nb">65 und.</td>
+          <td class="nt">62 und.</td>
+          <td><span class="st st-a"><span class="st-d"></span>Faltan 3</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="notice n-warn"><span class="notice-icon">&#x26A0;</span><span><strong>Novedad:</strong> Se evidenció que la mercancía de fajitas llegó trocada/registrada como carnitas en el sistema. Viviana (equipo de recibo) envió la información a Bogotá para realizar el cruce de productos. Palomitas presenta una diferencia de 3 unidades entre sistema y físico.</span></div>
+  </div>
+
+  <!-- ═══════════ 05 — Novedades y Seguimiento ═══════════ -->
+  <div class="sec">
+    <span class="sec-num teal">05</span><h2>Novedades y Seguimiento</h2><div class="sec-line"></div>
+  </div>
+  <div class="tc">
+    <div class="notice n-warn"><span class="notice-icon">&#x26A0;</span><span><strong>Confusión fajitas / carnitas:</strong> llegó trocada la mercancía (fajitas registradas como carnitas). Viviana, del equipo de recibo, envió la información a Bogotá para que realicen el cruce de productos correspondiente.</span></div>
+    <div class="notice n-info"><span class="notice-icon">&#x2139;</span><span><strong>Ubicación del Roadshow:</strong> Viviana queda con la información de dónde se encuentra el Roadshow y los productos, en Caba.</span></div>
+    <div class="notice n-info"><span class="notice-icon">&#x2139;</span><span><strong>Productos sin sticker:</strong> llegaron algunas unidades (en su mayoría carnitas) sin sticker de degustación con su código de ítem. Se mantuvieron sin utilizar hasta finalizar el Roadshow, como precaución ante un posible descuadre en el sistema de PriceSmart.</span></div>
+    <div class="notice n-ok"><span class="notice-icon">&#x2713;</span><span><strong>Evidencia:</strong> todo quedó organizado dentro de la caja. Se anexan 35 fotografías y videos de respaldo en la galería a continuación.</span></div>
+  </div>
+
+  <!-- GALERÍA -->
+  <div class="gallery-wrap">
+    <div class="gallery-header">
+      <div>
+        <div class="gallery-eyebrow"><span class="gallery-eyebrow-bar"></span>Evidencia Fotográfica</div>
+        <div class="gallery-heading">Registro en Imágenes<br>de la Gestión</div>
+        <p class="gallery-desc">Documentación completa de la actividad en Logi Foods — PriceSmart Sur, Cañas Gordas, Cali, 20 de julio de 2026. Haz clic en cualquier imagen para ampliarla.</p>
+      </div>
+      <div class="gallery-badge">
+        <div class="gallery-badge-n">35</div>
+        <small class="gallery-badge-l">Evidencias registradas</small>
+      </div>
+    </div>
+
+    <div class="gallery-featured" id="gFeatured"></div>
+    <div class="gallery-grid"    id="gGrid"></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- LIGHTBOX -->
+<div class="modal" id="modal" onclick="overlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <div class="modal-lbl" id="mLbl"></div>
+        <div class="modal-ttl" id="mTtl"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    </div>
+    <div class="modal-media-wrap" id="mMediaWrap"></div>
+    <div class="modal-nav">
+      <button class="mnav-btn" id="btnPrev" onclick="navigate(-1)">&#8592; Anterior</button>
+      <span  class="modal-counter" id="mCnt"></span>
+      <button class="mnav-btn" id="btnNext" onclick="navigate(1)">Siguiente &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-brand">Logi Foods</div>
+    <div class="footer-meta">Informe de Gestión · PriceSmart Sur (Cañas Gordas), Cali · 20 julio 2026</div>
+  </div>
+</footer>
+
+<script>
+const MEDIA = [
+  {id:'1ydxayTZuDJNztTj6e7BfAS2jYephYItV', type:'img', num:'01'},
+  {id:'1SE2xW16QNoYm4ny5RIMk5xB_a2QJmTtQ', type:'img', num:'02'},
+  {id:'1Xk9qivQPI7sEdxj4hC61uM8j-xlmPEwv', type:'img', num:'03'},
+  {id:'1g0TdXGDjazeoTLZ_43sC4-py_KGGeyQ4', type:'img', num:'04'},
+  {id:'1JVlOF1urfLz7bVmMSbgyBOt8NuKT3A5R', type:'img', num:'05'},
+  {id:'1lAx4ZEvrcrxxhI80fmHKY0JlxLXaJzT0', type:'img', num:'06'},
+  {id:'1Rxtlb8SffL292YHPlo473xnEBcMv3YA4', type:'img', num:'07'},
+  {id:'1pWaMdrlQCDpQzEkpUD6OQhk0xJWwGzVC', type:'img', num:'08'},
+  {id:'1GV1s6fi47DFVvnisBttTyzG3W7cGts-1', type:'img', num:'09'},
+  {id:'1ArQQShOndifkCn6tibgNg92kalpKo9CP', type:'img', num:'10'},
+  {id:'1z_dn_PLsFJgWuyDQ3IQYRz9y0CXIqkHa', type:'img', num:'11'},
+  {id:'1Yd3c35m-rzlIKpMvZkFLWPRh7Ow_orHw', type:'img', num:'12'},
+  {id:'1Nzu65r3IJBXJAbPzS1nBGNVduQ68Jtk4', type:'img', num:'13'},
+  {id:'120xokJCnzVf1nGrVn_aJ3epr_wvFxUry', type:'img', num:'14'},
+  {id:'1zAKV0SUwud7kZ_YpsRZ0jWXVIDN3ICir', type:'img', num:'15'},
+  {id:'1lipWrHjjmnk3CdKvREwfQSrNMSDQgJFu', type:'img', num:'16'},
+  {id:'1GJVHPRPAWZgxgoktLEkvy9u7eh8MK91z', type:'img', num:'17'},
+  {id:'1fd2L1AW3WBDLij6X71FjdRqjDARvM2lx', type:'img', num:'18'},
+  {id:'1LodcyzyjmeFclRRpiSXG7imyz6XUV9s7', type:'img', num:'19'},
+  {id:'1MhIowJ0m18CbJbIEx-jWsnzFfZVbmSh9', type:'img', num:'20'},
+  {id:'1YwNvMUw9EGMMvWqt5Yw0nLsuP13oGveY', type:'img', num:'21'},
+  {id:'1knNSafA0qp3a5Bz1Z0xYbWmzO3JCE2f4', type:'img', num:'22'},
+  {id:'1vvlFgO3dUq3nL3_F7EUBU2sDcLsxpByP', type:'img', num:'23'},
+  {id:'1kA2PMIaHSMsDBYrMxOLxfXZ5DV0UhVh0', type:'img', num:'24'},
+  {id:'1C7OOKEGwIFEYghclxzxL2NZMtHchlpg0', type:'img', num:'25'},
+  {id:'1JP5EK0NvoY--DUKl64Qb77yqbyaZrXax', type:'img', num:'26'},
+  {id:'1B8TqTTY8KdZy51rXjFSUxdxcpvL1IbRU', type:'img', num:'27'},
+  {id:'17DgWI_stNk4Vlt90BlvMmmLplOkeaeMQ', type:'img', num:'28'},
+  {id:'11r_0LZddaZr32QpiiK9dodqb6-P9_-ZB', type:'img', num:'29'},
+  {id:'1LeY0b_bFMKyAbdosE483EVkFuJuSrswW', type:'img', num:'30'},
+  {id:'1JqlenG7RTq93-zBh41HE4zXd7hduvyes', type:'img', num:'31'},
+  {id:'15Y0-fXAde6YflHLeL0M_d0VHAW-mv4jQ', type:'img', num:'32'},
+  {id:'1eD28JayUBn0-Rp1eacdpd2yI3Pz2Y9W3', type:'img', num:'33'},
+  {id:'1Ol2dCBmBf3gWEUtCAGkWdnp_MmXKqpda', type:'img', num:'34'},
+  {id:'1dOzTQglnhCgWFbDFupJITta7PJFiYKQS', type:'img', num:'35'},
+];
+
+const thumb     = id => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+const thumbFull = id => `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+
+function featuredCard(v, i) {
+  return `
+  <div class="vf" onclick="openModal(${i})">
+    <div class="tw">
+      <img class="ti" src="${thumb(v.id)}" alt="${v.num}" loading="lazy">
+      <div class="ov"></div>
+      <div class="zoom-icon">&#128269;</div>
+    </div>
+    <div class="vi"><div class="vi-num">${v.num}</div></div>
+  </div>`;
+}
+
+function gridCard(v, i) {
+  return `
+  <div class="vg" onclick="openModal(${i})">
+    <div class="tw">
+      <img class="ti" src="${thumb(v.id)}" alt="${v.num}" loading="lazy">
+      <div class="ov"></div>
+      <div class="vg-zoom">&#128269;</div>
+    </div>
+    <div class="vg-body"><div class="vg-num">${v.num}</div></div>
+  </div>`;
+}
+
+const gF = document.getElementById('gFeatured');
+MEDIA.slice(0, 2).forEach((v, i) => { gF.innerHTML += featuredCard(v, i); });
+
+const gG = document.getElementById('gGrid');
+MEDIA.slice(2).forEach((v, i) => { gG.innerHTML += gridCard(v, i + 2); });
+
+let cur = 0;
+
+function openModal(idx) {
+  cur = idx;
+  refreshModal();
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function refreshModal() {
+  const v = MEDIA[cur];
+  document.getElementById('mLbl').textContent = v.num;
+  document.getElementById('mTtl').textContent = 'Logi Foods · Cañas Gordas, Cali · 20 Jul 2026';
+  document.getElementById('mCnt').textContent = `${cur + 1} / ${MEDIA.length}`;
+  document.getElementById('btnPrev').disabled = cur === 0;
+  document.getElementById('btnNext').disabled = cur === MEDIA.length - 1;
+  document.getElementById('mMediaWrap').innerHTML = `<img src="${thumbFull(v.id)}" alt="${v.num}">`;
+}
+
+function navigate(d) {
+  const n = cur + d;
+  if (n < 0 || n >= MEDIA.length) return;
+  cur = n;
+  refreshModal();
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('on');
+  document.getElementById('mMediaWrap').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+function overlayClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modal').classList.contains('on')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') navigate(-1);
+  if (e.key === 'ArrowRight') navigate(1);
+});
+</script>
+</body>
+</html>
